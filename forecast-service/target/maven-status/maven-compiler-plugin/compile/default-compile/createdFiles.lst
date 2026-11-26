@@ -1,0 +1,14 @@
+com\meteo\forecast\exception\ResourceNotFoundException.class
+com\meteo\forecast\exception\GlobalExceptionHandler.class
+com\meteo\forecast\service\impl\ForecastModelServiceImpl.class
+com\meteo\forecast\controller\ForecastModelController.class
+com\meteo\forecast\document\Forecast.class
+com\meteo\forecast\document\ForecastModel.class
+com\meteo\forecast\document\WeatherCondition.class
+com\meteo\forecast\ForecastServiceApplication.class
+com\meteo\forecast\service\impl\ForecastServiceImpl.class
+com\meteo\forecast\repository\ForecastRepository.class
+com\meteo\forecast\controller\ForecastController.class
+com\meteo\forecast\repository\ForecastModelRepository.class
+com\meteo\forecast\service\ForecastModelService.class
+com\meteo\forecast\service\ForecastService.class

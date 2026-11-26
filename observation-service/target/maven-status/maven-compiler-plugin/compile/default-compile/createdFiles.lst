@@ -1,0 +1,14 @@
+com\meteo\observation\document\AirQualityLevel.class
+com\meteo\observation\exception\GlobalExceptionHandler.class
+com\meteo\observation\service\impl\AirQualityServiceImpl.class
+com\meteo\observation\service\AirQualityService.class
+com\meteo\observation\ObservationServiceApplication.class
+com\meteo\observation\repository\ObservationRepository.class
+com\meteo\observation\controller\ObservationController.class
+com\meteo\observation\document\AirQuality.class
+com\meteo\observation\repository\AirQualityRepository.class
+com\meteo\observation\exception\ResourceNotFoundException.class
+com\meteo\observation\service\ObservationService.class
+com\meteo\observation\document\Observation.class
+com\meteo\observation\controller\AirQualityController.class
+com\meteo\observation\service\impl\ObservationServiceImpl.class

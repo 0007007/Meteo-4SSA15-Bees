@@ -1,0 +1,15 @@
+com\meteo\user\entity\Role.class
+com\meteo\user\entity\User.class
+com\meteo\user\repository\UserRepository.class
+com\meteo\user\service\impl\UserServiceImpl.class
+com\meteo\user\service\impl\FavoriteLocationServiceImpl.class
+com\meteo\user\service\FavoriteLocationService.class
+com\meteo\user\controller\FavoriteLocationController.class
+com\meteo\user\entity\FavoriteLocation.class
+com\meteo\user\entity\TemperatureUnit.class
+com\meteo\user\service\UserService.class
+com\meteo\user\exception\ResourceNotFoundException.class
+com\meteo\user\repository\FavoriteLocationRepository.class
+com\meteo\user\controller\UserController.class
+com\meteo\user\UserServiceApplication.class
+com\meteo\user\exception\GlobalExceptionHandler.class
