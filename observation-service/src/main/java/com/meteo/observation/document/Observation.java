@@ -25,6 +25,7 @@ public class Observation {
     @NotNull(message = "observedAt is required")
     private LocalDateTime observedAt;
 
+    @NotNull(message = "temperature is required")
     private Double temperature;
 
     @DecimalMin("0.0")
