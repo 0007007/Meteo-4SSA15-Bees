@@ -8,7 +8,7 @@ geo-service owns the places of the app: countries and the cities inside them. Ci
 | --- | --- |
 | Owner | Member 1 |
 | Entities | Country and City |
-| Stack | Java 21, Spring Boot 3.5.15, Spring Data JPA (Hibernate), Bean Validation, Eureka client |
+| Stack | Java 21, Spring Boot 4.0.8, Spring Data JPA (Hibernate), Bean Validation, Eureka client |
 | Port | 8081 (clients use the gateway on 8090) |
 | Database | PostgreSQL, schema `geo_db` |
 | Eureka name | `geo-service` |
@@ -137,44 +137,37 @@ Other services that depend on it:
 
 ## Configuration
 
-`src/main/resources/application.properties`, written like in the course workshops (Eureka client + Actuator). Values in `${{...}}` can be overridden by environment variables.
+`src/main/resources/application.yml`; values in `${...}` can be overridden by environment variables.
 
-```properties
-# ---------- Service ----------
-spring.application.name=geo-service
-server.port=8081
+```yaml
+server:
+  port: 8081
 
-# ---------- Base de donnees : PostgreSQL ----------
-spring.datasource.url=jdbc:postgresql://${DB_HOST:localhost}:5432/geo_db
-spring.datasource.username=${DB_USERNAME:meteo}
-spring.datasource.password=${DB_PASSWORD:meteo}
-# Cree / met a jour les tables a partir des entites (developpement uniquement)
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-spring.jpa.open-in-view=false
+spring:
+  application:
+    name: geo-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:5432/geo_db
+    username: ${DB_USERNAME:meteo}
+    password: ${DB_PASSWORD:meteo}
+  jpa:
+    hibernate:
+      ddl-auto: update      # creates/updates the tables from the entities (dev only)
+    show-sql: true
+    open-in-view: false
 
-# ---------- Eureka registration ----------
-# defaultZone = URL du serveur Eureka (EUREKA_URL permet de la changer sans toucher au fichier)
-eureka.client.service-url.defaultZone=${EUREKA_URL:http://localhost:8761/eureka}
-eureka.client.register-with-eureka=true
-eureka.client.fetch-registry=true
-eureka.instance.prefer-ip-address=true
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
 
-# ---------- Actuator (observabilite) ----------
-# Endpoints exposes sous /actuator (seul health l'est par defaut)
-management.endpoints.web.exposure.include=health,info,metrics,loggers
-# Detail des composants dans /actuator/health (db, diskSpace, ping...)
-management.endpoint.health.show-details=always
-# Transmettre a Eureka le statut de /actuator/health (le service passe DOWN si sa base tombe)
-eureka.client.healthcheck.enabled=true
-# Publier les proprietes info.* dans /actuator/info
-management.info.env.enabled=true
-
-# Contenu affiche par /actuator/info (lien de l'instance dans le dashboard Eureka)
-info.app.name=geo-service
-info.app.version=1.0.0
-info.app.description=Microservice de gestion des pays et des villes
-info.app.team=Member 1
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
 ```
 
 | Variable | Default | Used for |
@@ -182,7 +175,7 @@ info.app.team=Member 1
 | DB_HOST | localhost | database host |
 | DB_USERNAME | meteo | database user |
 | DB_PASSWORD | meteo | database password |
-| EUREKA_URL | http://localhost:8761/eureka | registry address |
+| EUREKA_URL | http://localhost:8761/eureka/ | registry address |
 
 ## Code structure
 
@@ -213,7 +206,7 @@ geo-service/
 │       │   │   └── CountryService.java
 │       │   └── GeoServiceApplication.java
 │       └── resources/
-│           └── application.properties
+│           └── application.yml
 └── pom.xml
 ```
 
@@ -221,7 +214,5 @@ geo-service/
 
 1. Start the database (`docker compose up -d` at the project root) and discovery-server.
 2. Run `GeoServiceApplication` from IntelliJ, or `mvn -pl geo-service spring-boot:run` from the project root.
-3. Check `http://localhost:8081/actuator/health` returns `"status": "UP"` with its components (db or mongo, diskSpace, discoveryComposite, ping), `/actuator/info` shows the `info.app.*` values, and `GEO-SERVICE` appears on the Eureka dashboard (`http://localhost:8761`).
-4. Stop the database and reload `/actuator/health`: the service turns DOWN (HTTP 503) and, thanks to `eureka.client.healthcheck.enabled=true`, it also shows DOWN in Eureka. Restart the database: it comes back UP.
-5. Second instance: VM option `-Dserver.port=8091` in IntelliJ, or `mvn -pl geo-service spring-boot:run -Dspring-boot.run.arguments=--server.port=8091`; Eureka then lists two instances of `GEO-SERVICE`.
-6. Call `GET http://localhost:8090/api/countries` through the gateway, or run the Postman folders "geo-service / Country" and "geo-service / City".
+3. Check `http://localhost:8081/actuator/health` returns `{"status":"UP"}`, and that `GEO-SERVICE` appears on the Eureka dashboard (`http://localhost:8761`).
+4. Call `GET http://localhost:8090/api/countries` through the gateway, or run the Postman folders "geo-service / Country" and "geo-service / City".
