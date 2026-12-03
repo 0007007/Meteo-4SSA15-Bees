@@ -14,13 +14,14 @@ public class ApiGatewayApplication {
     public static void main(String[] args) {
         SpringApplication.run(ApiGatewayApplication.class, args);
     }
-    //@Bean
+
+    @Bean
     public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route("USER", r -> r.path("/api/users/**")
-                        .uri("http://localhost:8086"))
+                        .uri("lb://user-service"))
                 .route("FAVORITE", r -> r.path("/api/favorites/**")
-                        .uri("http://localhost:8086"))
+                        .uri("lb://user-service"))
                 .build();
     }
 }
